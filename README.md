@@ -54,30 +54,24 @@ O sistema foi desenhado para ser o mais fluido e seguro possível, dividindo-se 
   * **Meu Protegido:** Ao clicar neste botão misterioso, o painel revela quem é a pessoa que ele tirou (Nome e Foto). Logo abaixo, há um campo de texto simples para que ele digite e envie suas mensagens anônimas para o seu protegido.
 
 ## Criar Jogo
-<img width="650" alt="Tela inicial de boas-vindas do Anjo" src="https://github.com/user-attachments/assets/e9fbecf1-e30b-4c37-9930-5194392f7507" />
-
-<img width="650" alt="Formulário de criação do ambiente e participantes" src="https://github.com/user-attachments/assets/abf4906c-c648-41ad-9074-a6dec9d07109" />
-
-<img width="650" alt="Jogo criado com sucesso e códigos gerados" src="https://github.com/user-attachments/assets/04c57ab4-b422-40a8-82b2-1ed8d42ae44d" />
-
-<img width="480" alt="PDF gerado com a tabela de códigos de acesso" src="https://github.com/user-attachments/assets/877d7ea8-9efb-439b-8ed3-9798d834e0fc" />
+<img width="49%" alt="Tela inicial de boas-vindas do Anjo" src="https://github.com/user-attachments/assets/e9fbecf1-e30b-4c37-9930-5194392f7507" />
+<img width="49%" alt="Formulário de criação do ambiente e participantes" src="https://github.com/user-attachments/assets/abf4906c-c648-41ad-9074-a6dec9d07109" />
+<img width="49%" alt="Jogo criado com sucesso e códigos gerados" src="https://github.com/user-attachments/assets/04c57ab4-b422-40a8-82b2-1ed8d42ae44d" />
+<img width="28%" alt="PDF gerado com a tabela de códigos de acesso" src="https://github.com/user-attachments/assets/877d7ea8-9efb-439b-8ed3-9798d834e0fc" />
 
 ## Acessar
-<img width="650" alt="Tela de login com código individual" src="https://github.com/user-attachments/assets/d79c040d-c2a7-4434-b33f-37ed4534c134" />
+<img width="49%" alt="Tela de login com código individual" src="https://github.com/user-attachments/assets/d79c040d-c2a7-4434-b33f-37ed4534c134" />
 
 ## Seu painel
-<img width="650" alt="Painel principal com opções Você e Seu Protegido" src="https://github.com/user-attachments/assets/0b503fdd-f081-4b35-9668-9ee0fc8010c7" />
-
-<img width="650" alt="Tela de envio de mensagens e escolha de enfeites para o protegido" src="https://github.com/user-attachments/assets/d6f3d6c1-4b4d-4c53-b095-e8af48500fb2" />
-
-<img width="650" alt="Perfil do usuário com a árvore decorada e mensagens recebidas" src="https://github.com/user-attachments/assets/ec0fb0e8-a48e-4ba8-bc0e-442cd1e9b539" />
-
-<img width="650" alt="Detalhe de uma mensagem secreta aberta ao clicar no enfeite" src="https://github.com/user-attachments/assets/41a7aa60-0033-4730-b0a0-ab866a31fd1a" />
+<img width="49%" alt="Painel principal com opções Você e Seu Protegido" src="https://github.com/user-attachments/assets/0b503fdd-f081-4b35-9668-9ee0fc8010c7" />
+<img width="49%" alt="Tela de envio de mensagens e escolha de enfeites para o protegido" src="https://github.com/user-attachments/assets/d6f3d6c1-4b4d-4c53-b095-e8af48500fb2" />
+<img width="49%" alt="Perfil do usuário com a árvore decorada e mensagens recebidas" src="https://github.com/user-attachments/assets/ec0fb0e8-a48e-4ba8-bc0e-442cd1e9b539" />
+<img width="49%" alt="Detalhe de uma mensagem secreta aberta ao clicar no enfeite" src="https://github.com/user-attachments/assets/41a7aa60-0033-4730-b0a0-ab866a31fd1a" />
 
 ## Baixar Recordações
-<img width="550" alt="Página 1 do PDF de recordações com as árvores e mensagens" src="https://github.com/user-attachments/assets/302b71d9-176f-476a-b508-fd05d1466e8f" />
+<img width="49%" alt="Página 1 do PDF de recordações com as árvores e mensagens" src="https://github.com/user-attachments/assets/302b71d9-176f-476a-b508-fd05d1466e8f" />
+<img width="49%" alt="Página 2 do PDF de recordações" src="https://github.com/user-attachments/assets/f19f1581-467e-4059-8932-c7d8d52b34e7" />
 
-<img width="550" alt="Página 2 do PDF de recordações" src="https://github.com/user-attachments/assets/f19f1581-467e-4059-8932-c7d8d52b34e7" />
 
 
 
