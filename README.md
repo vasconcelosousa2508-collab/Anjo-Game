@@ -3,6 +3,8 @@
 
 > Uma aplicação web simples e acolhedora projetada para conectar famílias que moram longe, resgatando a tradição das cartinhas e do "Anjo" durante a época natalina.
 
+Acesse em: https://anjo-game.onrender.com
+
 ---
 
 ## Sobre o Projeto
@@ -79,7 +81,7 @@ O sistema foi desenhado para ser o mais fluido e seguro possível, dividindo-se 
 ---
 ## Tecnologias & Arquitetura
 
-* **Frontend:** HTML5, CSS3 estruturado (foco em responsividade, acessibilidade e design acolhedor) e JavaScript Vanilla (puro) para manipulação de estado e interações na tela.
-* **Backend:** **Node.js** com **Express** para gerenciamento de rotas, controle das salas de jogo e execução da lógica segura do sorteio.
-* **Banco de Dados & Websockets:** **Firebase (Firestore / Socket.io)** para armazenar o estado do jogo e atualizar as ações dos jogadores instantaneamente sem necessidade de atualizar a página.
-* **Hospedagem/Deploy (Planejado):** **Netlify** (para o Frontend) e **Render** (para o backend em Node.js).
+- **Frontend:** HTML5, CSS3 modularizado (foco em responsividade, acessibilidade e design acolhedor) e JavaScript Vanilla (puro) para manipulação de estado, interações na tela e geração de PDFs com **jsPDF** e **Canvas**.
+- **Backend:** **Node.js** com **Express** para gerenciamento das rotas, entrega dos arquivos estáticos e execução da lógica segura do sorteio.
+- **Banco de Dados & Tempo Real:** **Firebase (Cloud Firestore)** para persistência dos grupos e mensagens, integrado ao **Socket.IO** para entrega instantânea das mensagens sem precisar atualizar a página.
+- **Hospedagem/Deploy:** **Render** (servindo tanto o servidor Node.js/Socket.IO quanto o frontend estático).
