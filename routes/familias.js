@@ -11,19 +11,16 @@ function realizarSorteioAleatorio(listaOriginal) {
   let sorteados = [...listaOriginal];
   let valido = false;
 
-  // Tenta embaralhar até que nenhum elemento fique na sua posição original
   while (!valido) {
-    // Embaralha (Fisher-Yates)
     for (let i = sorteados.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [sorteados[i], sorteados[j]] = [sorteados[j], sorteados[i]];
     }
 
-    // Checa se alguém tirou a si mesmo
     valido = true;
     for (let i = 0; i < listaOriginal.length; i++) {
       if (listaOriginal[i].id === sorteados[i].id) {
-        valido = false; // Se alguém se tirou, refaz o embaralhamento
+        valido = false;
         break;
       }
     }
@@ -35,15 +32,24 @@ function realizarSorteioAleatorio(listaOriginal) {
 // 1. ROTA: Criar Família, Participantes e Sortear
 router.post('/', async (req, res) => {
   try {
-    const { nomeFamilia, participantes } = req.body;
+    const { nomeFamilia, participantes, duracaoDias } = req.body;
 
     if (!nomeFamilia || !participantes || !Array.isArray(participantes) || participantes.length < 2) {
       return res.status(400).json({ erro: 'Informe o nome da família e pelo menos 2 participantes.' });
     }
 
+    // Valida a duração escolhida (padrão: 60 dias)
+    const diasValidos = [15, 30, 60, 90];
+    const dias = diasValidos.includes(Number(duracaoDias)) ? Number(duracaoDias) : 60;
+
+    const criadoEm = new Date();
+    const expiraEm = new Date(criadoEm.getTime() + dias * 24 * 60 * 60 * 1000);
+
     const familiaRef = await db.collection('familias').add({
       nomeFamilia: nomeFamilia,
-      criadoEm: new Date()
+      criadoEm: criadoEm,
+      expiraEm: expiraEm,
+      duracaoDias: dias
     });
 
     const participantesPreparados = [];
@@ -67,7 +73,6 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ erro: 'Pelo menos 2 participantes válidos são necessários.' });
     }
 
-    // Gera a lista de protegidos de forma imprevisível
     const listaProtegidos = realizarSorteioAleatorio(participantesPreparados);
     const resumoCodigos = [];
 
@@ -87,6 +92,8 @@ router.post('/', async (req, res) => {
 
     res.status(201).json({
       familiaId: familiaRef.id,
+      expiraEm: expiraEm.toISOString(),
+      duracaoDias: dias,
       mensagem: 'Jogo criado e sorteio realizado com sucesso!',
       codigos: resumoCodigos
     });

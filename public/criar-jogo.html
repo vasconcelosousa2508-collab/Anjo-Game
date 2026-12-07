@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anjo - Criar Ambiente</title>
+  <title>Anjo - Criar Jogo</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/entrada.css">
   <link rel="stylesheet" href="/css/temas.css">
@@ -12,11 +12,21 @@
 </head>
 <body class="page-criar tema-presente">
   <div class="cartao-entrada caixa-vidro-vinho">
-    <h1>Anjo - Criar Ambiente</h1>
+    <h1>Anjo - Criar Jogo</h1>
 
     <div class="campo">
       <label><strong>Nome da Família:</strong></label>
       <input type="text" id="nomeFamilia" placeholder="Ex: Família Silva">
+    </div>
+
+    <div class="campo">
+      <label for="duracaoDias"><strong>Duração do Jogo:</strong></label>
+      <select id="duracaoDias">
+        <option value="15">15 dias (jogo rápido)</option>
+        <option value="30">30 dias</option>
+        <option value="60" selected>60 dias (padrão)</option>
+        <option value="90">90 dias</option>
+      </select>
     </div>
 
     <div class="campo">
@@ -60,6 +70,7 @@
 
     async function criarAmbiente() {
       const nomeFamilia = document.getElementById('nomeFamilia').value.trim();
+      const duracaoDias = Number(document.getElementById('duracaoDias').value);
       const inputs = document.querySelectorAll('.input-participante');
       
       const listaParticipantes = [];
@@ -82,18 +93,25 @@
         const resposta = await fetch('/api/familias', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nomeFamilia: nomeFamilia, participantes: listaParticipantes })
+          body: JSON.stringify({
+            nomeFamilia: nomeFamilia,
+            participantes: listaParticipantes,
+            duracaoDias: duracaoDias
+          })
         });
 
         const dados = await resposta.json();
 
         if (resposta.ok) {
           const linkFamilia = window.location.origin + '/jogo.html?id=' + dados.familiaId;
+          const dataExpiracaoFormatada = new Date(dados.expiraEm).toLocaleDateString('pt-BR');
           
           dadosUltimoJogo = {
             nomeFamilia: nomeFamilia,
             linkFamilia: linkFamilia,
-            codigos: dados.codigos
+            codigos: dados.codigos,
+            dataExpiracao: dataExpiracaoFormatada,
+            duracaoDias: dados.duracaoDias
           };
 
           let tabelaCodigos = '<ul>';
@@ -105,6 +123,7 @@
           document.getElementById('resultado').innerHTML = 
             '<h3>Jogo Criado com Sucesso!</h3>' +
             '<p><strong>Link da Família:</strong> <a href="' + linkFamilia + '" target="_blank">' + linkFamilia + '</a></p>' +
+            '<p><small>Disponível por ' + dados.duracaoDias + ' dias (até <strong>' + dataExpiracaoFormatada + '</strong>).</small></p>' +
             '<h4>Códigos de Acesso Individuais:</h4>' +
             tabelaCodigos +
             '<button type="button" class="btn-minimalista btn-download-tabela" onclick="baixarPDFCodigos()">' +
@@ -136,13 +155,14 @@
 
       doc.setFontSize(10);
       doc.text('Link de acesso: ' + dadosUltimoJogo.linkFamilia, 14, 34);
+      doc.text('Válido até: ' + dadosUltimoJogo.dataExpiracao + ' (' + dadosUltimoJogo.duracaoDias + ' dias)', 14, 40);
 
       const linhasTabela = dadosUltimoJogo.codigos.map(function(item) {
         return [item.nome, item.codigo];
       });
 
       doc.autoTable({
-        startY: 40,
+        startY: 46,
         head: [['Participante', 'Código de Acesso']],
         body: linhasTabela,
         theme: 'grid',
