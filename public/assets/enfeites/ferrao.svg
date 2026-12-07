@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="48" height="56">
+  <defs>
+    
+    <clipPath id="fac-esq">
+      <rect x="0" y="0" width="24" height="56" />
+    </clipPath>
+    <clipPath id="fac-dir">
+      <rect x="24" y="0" width="24" height="56" />
+    </clipPath>
+
+    
+    <polygon id="estrela-fac" points="0,-4.8 1.4,-1.6 4.8,-1.2 2.2,1.1 2.9,4.5 0,2.7 -2.9,4.5 -2.2,1.1 -4.8,-1.2 -1.4,-1.6" stroke-width="0.9" stroke-linejoin="round" />
+
+    
+    <path id="escudo-base" d="M 6,15 L 42,15 L 42,27 L 24,51 L 6,27 Z" stroke-width="2.2" stroke-linejoin="round" />
+
+    
+    <polygon id="tri-vermelho" points="9.2,28 22.2,28 22.2,45.2" />
+
+    
+    <polygon id="tri-preto" points="25.8,28 38.8,28 25.8,45.2" />
+
+    
+    <g id="letras-fac" font-family="&#39;Arial Rounded MT Bold&#39;, &#39;Nunito&#39;, &#39;Segoe UI&#39;, system-ui, sans-serif" font-weight="900" font-size="7.8" text-anchor="middle" stroke-width="0.4" stroke-linejoin="round">
+      <text x="13.5" y="23.6">F</text>
+      <text x="24" y="23.6">A</text>
+      <text x="34.5" y="23.6">C</text>
+    </g>
+  </defs>
+
+  
+  <g clip-path="url(#fac-esq)">
+    
+    <use href="#estrela-fac" transform="translate(17.5, 7.5)" fill="#FFD200" stroke="#FFD200" />
+    
+    <use href="#escudo-base" fill="#F8FAFC" stroke="#F8FAFC" />
+    
+    <rect x="7.8" y="16.8" width="32.4" height="8.2" rx="0.8" fill="#1E293B" />
+    
+    <use href="#tri-vermelho" fill="#FF3366" />
+    
+    <use href="#letras-fac" fill="#F8FAFC" stroke="#F8FAFC" />
+  </g>
+
+  
+  <g clip-path="url(#fac-dir)">
+    
+    <use href="#estrela-fac" transform="translate(30.5, 7.5)" fill="#E0A800" stroke="#E0A800" />
+    
+    <use href="#escudo-base" fill="#E2E8F0" stroke="#E2E8F0" />
+    
+    <rect x="7.8" y="16.8" width="32.4" height="8.2" rx="0.8" fill="#0F172A" />
+    
+    <use href="#tri-preto" fill="#0F172A" />
+    
+    <use href="#letras-fac" fill="#E2E8F0" stroke="#E2E8F0" />
+  </g>
+</svg>

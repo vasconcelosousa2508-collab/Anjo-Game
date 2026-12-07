@@ -3,6 +3,7 @@ window.PainelUtils = (function() {
 
   const CATALOGO_ENFEITES = [
     { id: 'jogos-vorazes', nome: 'Jogos Vorazes' },
+    { id: 'ferrao', nome: 'Ferrão' },
 
     { id: 'lampiao', nome: 'Lampião' },
     { id: 'caju', nome: 'Caju' },
