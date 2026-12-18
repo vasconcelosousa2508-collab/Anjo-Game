@@ -85,9 +85,14 @@ async function limparGruposExpirados() {
   }
 }
 
+server.keepAliveTimeout = 120 * 1000;
+server.headersTimeout = 120 * 1000;
+
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log('Servidor rodando na porta ' + PORT);
-  limparGruposExpirados();
+  setTimeout(() => {
+    limparGruposExpirados();
+  }, 5000);
   setInterval(limparGruposExpirados, 24 * 60 * 60 * 1000);
 });
